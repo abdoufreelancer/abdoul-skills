@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumière | Luxury Beauty</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+        
+        :root {
+            --rose-gold: #e0bfb8;
+            --pastel-pink: #f8e1e4;
+            --soft-white: #f9f6f0;
+            --deep-pink: #d8a1a4;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--soft-white);
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, .logo {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .product-card {
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px) rotateY(5deg);
+            box-shadow: 0 15px 40px -5px rgba(0, 0, 0, 0.15);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: var(--rose-gold);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--pastel-pink) 0%, var(--soft-white) 100%);
+        }
+        
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .review-card {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            transition: all 0.5s ease;
+        }
+        
+        .review-card:hover {
+            transform: rotateY(10deg);
+        }
+        
+        .btn-rose {
+            background-color: var(--rose-gold);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-rose:hover {
+            background-color: var(--deep-pink);
+            transform: translateY(-2px);
+        }
+        
+        .cart-item {
+            transition: all 0.3s ease;
+        }
+        
+        .cart-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .scroll-smooth {
+            scroll-behavior: smooth;
+        }
+        
+        .category-card {
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px) rotateX(5deg);
+        }
+        
+        .newsletter-input {
+            transition: all 0.3s ease;
+        }
+        
+        .newsletter-input:focus {
+            box-shadow: 0 0 0 3px rgba(224, 191, 184, 0.3);
+        }
+        
+        .product-3d {
+            transform-style: preserve-3d;
+            animation: floatRotate 8s ease-in-out infinite;
+        }
+        
+        @keyframes floatRotate {
+            0% { transform: translateY(0px) rotateY(0deg); }
+            50% { transform: translateY(-20px) rotateY(10deg); }
+            100% { transform: translateY(0px) rotateY(0deg); }
+        }
+    </style>
+</head>
+<body class="scroll-smooth">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm fixed w-full z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <a href="#" class="logo text-2xl font-bold text-rose-800">Lumière</a>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-gray-700 hover:text-rose-800">Home</a>
+                    <a href="#shop" class="nav-link text-gray-700 hover:text-rose-800">Shop</a>
+                    <a href="#trending" class="nav-link text-gray-700 hover:text-rose-800">Trending</a>
+                    <a href="#blog" class="nav-link text-gray-700 hover:text-rose-800">Blog</a>
+                    <a href="#contact" class="nav-link text-gray-700 hover:text-rose-800">Contact</a>
+                    
+                    <div class="relative">
+                        <button id="cart-btn" class="text-gray-700 hover:text-rose-800 focus:outline-none">
+                            <i class="fas fa-shopping-bag text-xl"></i>
+                            <span id="cart-count" class="absolute -top-2 -right-2 bg-rose-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-700 focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white pb-4 px-6">
+            <a href="#home" class="block py-2 text-gray-700 hover:text-rose-800">Home</a>
+            <a href="#shop" class="block py-2 text-gray-700 hover:text-rose-800">Shop</a>
+            <a href="#trending" class="block py-2 text-gray-700 hover:text-rose-800">Trending</a>
+            <a href="#blog" class="block py-2 text-gray-700 hover:text-rose-800">Blog</a>
+            <a href="#contact" class="block py-2 text-gray-700 hover:text-rose-800">Contact</a>
+            <div class="flex items-center py-2">
+                <i class="fas fa-shopping-bag mr-2"></i>
+                <span>Shopping Cart</span>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Shopping Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-80 bg-white shadow-lg transform translate-x-full transition-transform duration-300 ease-in-out z-50 overflow-y-auto">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-semibold">Your Cart</h3>
+                <button id="close-cart" class="text-gray-500 hover:text-gray-700 focus:outline-none">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div id="cart-items" class="space-y-4">
+                <!-- Cart items will be added here dynamically -->
+                <p id="empty-cart-message" class="text-gray-500 text-center py-8">Your cart is empty</p>
+            </div>
+            
+            <div class="border-t border-gray-200 mt-6 pt-6">
+                <div class="flex justify-between mb-4">
+                    <span class="font-medium">Subtotal</span>
+                    <span id="cart-subtotal" class="font-medium">$0.00</span>
+                </div>
+                <button class="w-full bg-rose-500 text-white py-3 rounded hover:bg-rose-600 transition duration-300">Checkout</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Overlay -->
+    <div id="overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden"></div>
+    
+    <!-- Hero Section -->
+    <section id="home" class="hero-section pt-24 pb-16 md:pt-32 md:pb-24">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-12 md:mb-0">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">Illuminate Your Natural Beauty</h1>
+                    <p class="text-lg md:text-xl text-gray-700 mb-8">Discover our luxurious collection of skincare and makeup, crafted to enhance your radiance.</p>
+                    <a href="#shop" class="btn-rose inline-block px-8 py-3 rounded-full text-white font-medium shadow-lg">Shop Now</a>
+                </div>
+                <div class="md:w-1/2 relative">
+                    <div class="product-3d floating relative">
+                        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Luxury Beauty Products" class="rounded-lg shadow-2xl w-full max-w-md mx-auto">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Categories Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12">Our Collections</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <a href="#skincare" class="category-card bg-pink-50 rounded-lg p-6 text-center hover:shadow-lg">
+                    <div class="bg-white rounded-full p-4 w-20 h-20 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-spa text-3xl text-rose-500"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Skincare</h3>
+                    <p class="text-gray-600">Nourish and protect your skin</p>
+                </a>
+                
+                <a href="#makeup" class="category-card bg-pink-50 rounded-lg p-6 text-center hover:shadow-lg">
+                    <div class="bg-white rounded-full p-4 w-20 h-20 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-palette text-3xl text-rose-500"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Makeup</h3>
+                    <p class="text-gray-600">Enhance your natural beauty</p>
+                </a>
+                
+                <a href="#hair" class="category-card bg-pink-50 rounded-lg p-6 text-center hover:shadow-lg">
+                    <div class="bg-white rounded-full p-4 w-20 h-20 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-cut text-3xl text-rose-500"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Hair Care</h3>
+                    <p class="text-gray-600">Luxurious treatments for your hair</p>
+                </a>
+                
+                <a href="#fragrance" class="category-card bg-pink-50 rounded-lg p-6 text-center hover:shadow-lg">
+                    <div class="bg-white rounded-full p-4 w-20 h-20 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-wind text-3xl text-rose-500"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Fragrance</h3>
+                    <p class="text-gray-600">Signature scents to captivate</p>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Featured Products -->
+    <section id="shop" class="py-16 bg-pink-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12">Featured Products</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Product 1 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Luminous Serum" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-rose-500 text-white text-xs font-bold px-2 py-1 rounded-full">NEW</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Luminous Glow Serum</h3>
+                        <p class="text-gray-600 mb-4">A lightweight serum that brightens and hydrates for a radiant complexion.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-rose-600">$68.00</span>
+                            <button class="add-to-cart-btn bg-rose-500 text-white px-4 py-2 rounded hover:bg-rose-600 transition" data-id="1" data-name="Luminous Glow Serum" data-price="68.00" data-image="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="https://images.unsplash.com/photo-1595341888016-a392ef81b7de?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1179&q=80" alt="Lipstick Set" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Velvet Matte Lipstick Set</h3>
+                        <p class="text-gray-600 mb-4">A collection of our bestselling matte lipsticks in universally flattering shades.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-rose-600">$45.00</span>
+                            <button class="add-to-cart-btn bg-rose-500 text-white px-4 py-2 rounded hover:bg-rose-600 transition" data-id="2" data-name="Velvet Matte Lipstick Set" data-price="45.00" data-image="https://images.unsplash.com/photo-1595341888016-a392ef81b7de?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1179&q=80">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="https://images.unsplash.com/photo-1617897903246-719242758050?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Night Cream" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-rose-500 text-white text-xs font-bold px-2 py-1 rounded-full">BESTSELLER</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Overnight Renewal Cream</h3>
+                        <p class="text-gray-600 mb-4">A rich, nourishing cream that works while you sleep to restore skin's vitality.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-rose-600">$72.00</span>
+                            <button class="add-to-cart-btn bg-rose-500 text-white px-4 py-2 rounded hover:bg-rose-600 transition" data-id="3" data-name="Overnight Renewal Cream" data-price="72.00" data-image="https://images.unsplash.com/photo-1617897903246-719242758050?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#shop-all" class="inline-block border-2 border-rose-500 text-rose-500 px-8 py-3 rounded-full font-medium hover:bg-rose-500 hover:text-white transition">View All Products</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Trending Now Section -->
+    <section id="trending" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12">Trending Now</h2>
+            <div class="flex flex-col md:flex-row items-center mb-12">
+                <div class="md:w-1/2 mb-8 md:mb-0 md:pr-8">
+                    <div class="product-3d">
+                        <img src="https://images.unsplash.com/photo-1625772452859-1c030459b9ec?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Trending Product" class="rounded-lg shadow-xl w-full">
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <span class="text-rose-500 font-medium">TRENDING</span>
+                    <h3 class="text-3xl font-bold mt-2 mb-4">Rose Quartz Facial Roller</h3>
+                    <p class="text-gray-700 mb-6">Our bestselling rose quartz facial roller helps to depuff, increase circulation, and promote lymphatic drainage for a sculpted, glowing complexion.</p>
+                    <div class="flex items-center mb-6">
+                        <div class="flex text-yellow-400 mr-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="text-gray-600">(1,248 reviews)</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-rose-600">$42.00</span>
+                        <button class="add-to-cart-btn bg-rose-500 text-white px-6 py-3 rounded-full hover:bg-rose-600 transition" data-id="4" data-name="Rose Quartz Facial Roller" data-price="42.00" data-image="https://images.unsplash.com/photo-1625772452859-1c030459b9ec?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="product-card bg-white rounded-lg p-6 text-center">
+                    <div class="bg-pink-50 rounded-full p-4 w-20 h-20 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-leaf text-2xl text-rose-500"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Clean Ingredients</h3>
+                    <p class="text-gray-600 text-sm">Formulated without parabens, sulfates, or phthalates</p>
+                </div>
+                
+                <div class="product-card bg-white rounded-lg p-6 text-center">
+                    <div class="bg-pink-50 rounded-full p-4 w-20 h-20 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-heart text-2xl text-rose-500"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Cruelty-Free</h3>
+                    <p class="text-gray-600 text-sm">Never tested on animals</p>
+                </div>
+                
+                <div class="product-card bg-white rounded-lg p-6 text-center">
+                    <div class="bg-pink-50 rounded-full p-4 w-20 h-20 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-recycle text-2xl text-rose-500"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Sustainable Packaging</h3>
+                    <p class="text-gray-600 text-sm">Eco-friendly and recyclable materials</p>
+                </div>
+                
+                <div class="product-card bg-white rounded-lg p-6 text-center">
+                    <div class="bg-pink-50 rounded-full p-4 w-20 h-20 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-gem text-2xl text-rose-500"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Luxury Experience</h3>
+                    <p class="text-gray-600 text-sm">Premium quality you can feel</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Skincare Section -->
+    <section id="skincare" class="py-16 bg-pink-50">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-center mb-12">
+                <h2 class="text-3xl font-bold">Skincare Essentials</h2>
+                <a href="#skincare-all" class="text-rose-600 hover:text-rose-800 font-medium">View All →</a>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="product-card bg-white rounded-lg overflow-hidden">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=688&q=80" alt="Cleansing Oil" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Nourishing Cleansing Oil</h3>
+                        <p class="text-gray-600 mb-4">Gently removes impurities while maintaining skin's moisture barrier.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-rose-600">$38.00</span>
+                            <button class="add-to-cart-btn bg-rose-500 text-white px-4 py-2 rounded hover:bg-rose-600 transition" data-id="5" data-name="Nourishing Cleansing Oil" data-price="38.00" data-image="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=688&q=80">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card bg-white rounded-lg overflow-hidden">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="https://images.unsplash.com/photo-1556228578-8c0e5f34f8c2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Vitamin C Serum" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Brightening Vitamin C Serum</h3>
+                        <p class="text-gray-600 mb-4">Powerful antioxidant protection with visible brightening results.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-rose-600">$58.00</span>
+                            <button class="add-to-cart-btn bg-rose-500 text-white px-4 py-2 rounded hover:bg-rose-600 transition" data-id="6" data-name="Brightening Vitamin C Serum" data-price="58.00" data-image="https://images.unsplash.com/photo-1556228578-8c0e5f34f8c2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card bg-white rounded-lg overflow-hidden">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=688&q=80" alt="Eye Cream" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Hydrating Eye Cream</h3>
+                        <p class="text-gray-600 mb-4">Reduces the appearance of fine lines and dark circles.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-rose-600">$52.00</span>
+                            <button class="add-to-cart-btn bg-rose-500 text-white px-4 py-2 rounded hover:bg-rose-600 transition" data-id="7" data-name="Hydrating Eye Cream" data-price="52.00" data-image="https://images.unsplash.com/photo-1596755094514-f87e34085b2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=688&q=80">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Makeup Section -->
+    <section id="makeup" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-center mb-12">
+                <h2 class="text-3xl font-bold">Makeup Must-Haves</h2>
+                <a href="#makeup-all" class="text-rose-600 hover:text-rose-800 font-medium">View All →</a>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="product-card bg-white rounded-lg overflow-hidden">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Foundation" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Luminous Skin Foundation</h3>
+                        <p class="text-gray-600 mb-4">Buildable coverage with a radiant, skin-like finish.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-rose-600">$42.00</span>
+                            <button class="add-to-cart-btn bg-rose-500 text-white px-4 py-2 rounded hover:bg-rose-600 transition" data-id="8" data-name="Luminous Skin Foundation" data-price="42.00" data-image="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card bg-white rounded-lg overflow-hidden">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="https://images.unsplash.com/photo-1625772452859-1c030459b9ec?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Blush Palette" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Blush & Glow Palette</h3>
+                        <p class="text-gray-600 mb-4">Four universally flattering shades for a healthy flush.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-rose-600">$38.00</span>
+                            <button class="add-to-cart-btn bg-rose-500 text-white px-4 py-2 rounded hover:bg-rose-600 transition" data-id="9" data-name="Blush & Glow Palette" data-price="38.00" data-image="https://images.unsplash.com/photo-1625772452859-1c030459b9ec?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card bg-white rounded-lg overflow-hidden">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="https://images.unsplash.com/photo-1625772452859-1c030459b9ec?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Mascara" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Lash Amplifying Mascara</h3>
+                        <p class="text-gray-600 mb-4">Lengthens, volumizes, and defines for dramatic lashes.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-rose-600">$28.00</span>
+                            <button class="add-to-cart-btn bg-rose-500 text-white px-4 py-2 rounded hover:bg-rose-600 transition" data-id="10" data-name="Lash Amplifying Mascara" data-price="28.00" data-image="https://images.unsplash.com/photo-1625772452859-1c030459b9ec?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials -->
+    <section class="py-16 bg-pink-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12">What Our Customers Say</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="review-card bg-white rounded-lg p-8 shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400 mr-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6">"The Luminous Glow Serum has completely transformed my skincare routine. My complexion has never looked better!"</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-full bg-gray-300 overflow-hidden mr-4">
+                            <img src="https://randomuser.me/api/portraits/women/43.jpg" alt="Sarah J." class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">Sarah J.</h4>
+                            <p class="text-gray-600 text-sm">Verified Customer</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="review-card bg-white rounded-lg p-8 shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400 mr-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6">"I've tried countless foundations, but this one gives me the perfect natural glow without looking cakey. Obsessed!"</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-full bg-gray-300 overflow-hidden mr-4">
+                            <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Maya T." class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">Maya T.</h4>
+                            <p class="text-gray-600 text-sm">Verified Customer</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="review-card bg-white rounded-lg p-8 shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400 mr-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6">"The rose quartz roller is my morning ritual. It depuffs my face instantly and feels so luxurious."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-full bg-gray-300 overflow-hidden mr-4">
+                            <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Emma L." class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">Emma L.</h4>
+                            <p class="text-gray-600 text-sm">Verified Customer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Blog Section -->
+    <section id="blog" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12">From Our Blog</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="product-card bg-white rounded-lg overflow-hidden">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="https://images.unsplash.com/photo-1498843053639-170ff2715e72?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Skincare Routine" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-sm text-rose-600">SKINCARE TIPS</span>
+                        <h3 class="text-xl font-semibold my-2">The Perfect Morning Skincare Routine</h3>
+                        <p class="text-gray-600 mb-4">Learn how to start your day with glowing, healthy skin using our step-by-step guide.</p>
+                        <a href="#" class="text-rose-600 font-medium hover:text-rose-800">Read More →</a>
+                    </div>
+                </div>
+                
+                <div class="product-card bg-white rounded-lg overflow-hidden">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Makeup Trends" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-sm text-rose-600">MAKEUP TRENDS</span>
+                        <h3 class="text-xl font-semibold my-2">Spring 2023 Makeup Trends to Try</h3>
+                        <p class="text-gray-600 mb-4">Discover the hottest makeup looks for the season and how to recreate them.</p>
+                        <a href="#" class="text-rose-600 font-medium hover:text-rose-800">Read More →</a>
+                    </div>
+                </div>
+                
+                <div class="product-card bg-white rounded-lg overflow-hidden">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=688&q=80" alt="Self Care" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-sm text-rose-600">SELF CARE</span>
+                        <h3 class="text-xl font-semibold my-2">Creating a Luxurious At-Home Spa Experience</h3>
+                        <p class="text-gray-600 mb-4">Transform your bathroom into a relaxing retreat with these simple tips.</p>
+                        <a href="#" class="text-rose-600 font-medium hover:text-rose-800">Read More →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Newsletter -->
+    <section class="py-16 bg-pink-50">
+        <div class="container mx-auto px-6 max-w-4xl text-center">
+            <h2 class="text-3xl font-bold mb-4">Join Our Beauty Community</h2>
+            <p class="text-gray-700 mb-8">Subscribe to receive exclusive offers, beauty tips, and early access to new products.</p>
+            
+            <form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                <input type="email" placeholder="Your email address" class="newsletter-input flex-grow px-4 py-3 rounded-full border border-gray-300 focus:border-rose-500 focus:outline-none">
+                <button type="submit" class="btn-rose px-6 py-3 rounded-full font-medium">Subscribe</button>
+            </form>
+            
+            <p class="text-xs text-gray-500 mt-4">We respect your privacy. Unsubscribe at any time.</p>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12">Get In Touch</h2>
+            
+            <div class="flex flex-col md:flex-row gap-12">
+                <div class="md:w-1/2">
+                    <h3 class="text-xl font-semibold mb-4">Contact Information</h3>
+                    <p class="text-gray-700 mb-6">Have questions or need assistance? Our customer care team is here to help.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="bg-pink-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-map-marker-alt text-rose-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium">Our Location</h4>
+                                <p class="text-gray-600">123 Beauty Avenue, Suite 101<br>New York, NY 10001</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-pink-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-phone-alt text-rose-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium">Phone</h4>
+                                <p class="text-gray-600">(555) 123-4567</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-pink-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-envelope text-rose-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium">Email</h4>
+                                <p class="text-gray-600">hello@lumierebeauty.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="font-medium mb-4">Follow Us</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="bg-pink-100 w-10 h-10 rounded-full flex items-center justify-center text-rose-600 hover:bg-rose-600 hover:text-white transition">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="bg-pink-100 w-10 h-10 rounded-full flex items-center justify-center text-rose-600 hover:bg-rose-600 hover:text-white transition">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="bg-pink-100 w-10 h-10 rounded-full flex items-center justify-center text-rose-600 hover:bg-rose-600 hover:text-white transition">
+                                <i class="fab fa-tiktok"></i>
+                            </a>
+                            <a href="#" class="bg-pink-100 w-10 h-10 rounded-full flex items-center justify-center text-rose-600 hover:bg-rose-600 hover:text-white transition">
+                                <i class="fab fa-pinterest-p"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2">
+                    <h3 class="text-xl font-semibold mb-4">Send Us a Message</h3>
+                    <form class="space-y-4">
+                        <div>
+                            <label for="name" class="block text-gray-700 mb-2">Name</label>
+                            <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 rounded focus:border-rose-500 focus:outline-none">
+                        </div>
+                        
+                        <div>
+                            <label for="email" class="block text-gray-700 mb-2">Email</label>
+                            <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 rounded focus:border-rose-500 focus:outline-none">
+                        </div>
+                        
+                        <div>
+                            <label for="subject" class="block text-gray-700 mb-2">Subject</label>
+                            <input type="text" id="subject" class="w-full px-4 py-2 border border-gray-300 rounded focus:border-rose-500 focus:outline-none">
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block text-gray-700 mb-2">Message</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded focus:border-rose-500 focus:outline-none"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-rose px-6 py-3 rounded font-medium">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Lumière</h3>
+                    <p class="text-gray-400">Luxury beauty products designed to enhance your natural radiance and confidence.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Shop</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Skincare</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Makeup</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Hair Care</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Fragrance</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">New Arrivals</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">About</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Our Story</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Ingredients</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Sustainability</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Press</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Careers</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Customer Care</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">FAQs</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Shipping & Returns</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Track Order</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2023 Lumière Beauty. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-cc-visa"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-cc-mastercard"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-cc-amex"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-cc-paypal"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Shopping cart functionality
+        const cartBtn = document.getElementById('cart-btn');
+        const cartSidebar = document.getElementById('cart-sidebar');
+        const closeCart = document.getElementById('close-cart');
+        const overlay = document.getElementById('overlay');
+        const cartCount = document.getElementById('cart-count');
+        const cartItems = document.getElementById('cart-items');
+        const emptyCartMessage = document.getElementById('empty-cart-message');
+        const cartSubtotal = document.getElementById('cart-subtotal');
+        
+        let cart = [];
+        
+        // Toggle cart sidebar
+        cartBtn.addEventListener('click', () => {
+            cartSidebar.classList.remove('translate-x-full');
+            overlay.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        closeCart.addEventListener('click', () => {
+            cartSidebar.classList.add('translate-x-full');
+            overlay.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        });
+        
+        overlay.addEventListener('click', () => {
+            cartSidebar.classList.add('translate-x-full');
+            overlay.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Add to cart functionality
+        const addToCartButtons = document.querySelectorAll('.add-to-cart-btn');
+        
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const product = {
+                    id: button.getAttribute('data-id'),
+                    name: button.getAttribute('data-name'),
+                    price: parseFloat(button.getAttribute('data-price')),
+                    image: button.getAttribute('data-image'),
+                    quantity: 1
+                };
+                
+                // Check if product already exists in cart
+                const existingProduct = cart.find(item => item.id === product.id);
+                
+                if (existingProduct) {
+                    existingProduct.quantity += 1;
+                } else {
+                    cart.push(product);
+                }
+                
+                updateCart();
+                
+                // Show cart sidebar
+                cartSidebar.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+                
+                // Button animation
+                button.classList.add('bg-green-500');
+                setTimeout(() => {
+                    button.classList.remove('bg-green-500');
+                    button.classList.add('bg-rose-500');
+                }, 1000);
+            });
+        });
+        
+        // Update cart display
+        function updateCart() {
+            // Update cart count
+            const totalItems = cart.reduce((total, product) => total + product.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            // Update cart items
+            cartItems.innerHTML = '';
+            
+            if (cart.length === 0) {
+                emptyCartMessage.classList.remove('hidden');
+            } else {
+                emptyCartMessage.classList.add('hidden');
+                
+                let subtotal = 0;
+                
+                cart.forEach(product => {
+                    subtotal += product.price * product.quantity;
+                    
+                    const cartItem = document.createElement('div');
+                    cartItem.className = 'cart-item bg-white p-4 rounded-lg flex items-center';
+                    cartItem.innerHTML = `
+                        <div class="w-16 h-16 rounded overflow-hidden mr-4">
+                            <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex-grow">
+                            <h4 class="font-medium">${product.name}</h4>
+                            <div class="flex justify-between items-center mt-2">
+                                <div class="flex items-center border rounded">
+                                    <button class="decrease-quantity px-2 py-1" data-id="${product.id}">-</button>
+                                    <span class="quantity px-2">${product.quantity}</span>
+                                    <button class="increase-quantity px-2 py-1" data-id="${product.id}">+</button>
+                                </div>
+                                <span class="font-medium">$${(product.price * product.quantity).toFixed(2)}</span>
+                            </div>
+                        </div>
+                        <button class="remove-item ml-4 text-gray-500 hover:text-red-500" data-id="${product.id}">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    `;
+                    
+                    cartItems.appendChild(cartItem);
+                });
+                
+                // Update subtotal
+                cartSubtotal.textContent = `$${subtotal.toFixed(2)}`;
+                
+                // Add event listeners to quantity buttons
+                document.querySelectorAll('.increase-quantity').forEach(button => {
+                    button.addEventListener('click', () => {
+                        const productId = button.getAttribute('data-id');
+                        const product = cart.find(item => item.id === productId);
+                        product.quantity += 1;
+                        updateCart();
+                    });
+                });
+                
+                document.querySelectorAll('.decrease-quantity').forEach(button => {
+                    button.addEventListener('click', () => {
+                        const productId = button.getAttribute('data-id');
+                        const product = cart.find(item => item.id === productId);
+                        
+                        if (product.quantity > 1) {
+                            product.quantity -= 1;
+                        } else {
+                            cart = cart.filter(item => item.id !== productId);
+                        }
+                        
+                        updateCart();
+                    });
+                });
+                
+                document.querySelectorAll('.remove-item').forEach(button => {
+                    button.addEventListener('click', () => {
+                        const productId = button.getAttribute('data-id');
+                        cart = cart.filter(item => item.id !== productId);
+                        updateCart();
+                    });
+                });
+            }
+        }
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+        
+        // Product card animations on scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fadeIn');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.product-card, .review-card, .category-card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
